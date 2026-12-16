@@ -39,14 +39,12 @@ def _build_loader_shim() -> str:
 
 sys.path.insert(0, _build_loader_shim())
 
-pytest_plugins = ["pytest_homeassistant_custom_component"]
-
 # Import only after the shim is on sys.path.
 from custom_components.homekit_device.const import (  # noqa: E402
     CONF_DEVICE_TYPE,
     CONF_NAME,
 )
-from pytest_homeassistant_custom_component.common import MockConfigEntry  # noqa: E402
+from pytest_homeassistant.common import MockConfigEntry  # noqa: E402
 
 
 @pytest.fixture(autouse=True)

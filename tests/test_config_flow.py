@@ -189,7 +189,7 @@ async def test_distinct_or_absent_tilt_is_never_rejected(hass, user_input):
 
 async def test_air_conditioner_options_reorder_switches_and_reload(hass):
     """Configure rewrites the switch list in the entry's data and reloads it."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
     from unittest.mock import patch
 
     entry = MockConfigEntry(
@@ -223,7 +223,7 @@ async def test_air_conditioner_options_reorder_switches_and_reload(hass):
 
 
 async def test_only_air_conditioners_offer_configure(hass):
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     from custom_components.homekit_device.config_flow import ConfigFlow
 
@@ -248,7 +248,7 @@ async def test_climate_switches_needs_only_a_climate_entity(hass):
 
 
 async def test_climate_switches_options_edit_only_the_switches(hass):
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
     from unittest.mock import patch
 
     from custom_components.homekit_device.config_flow import ConfigFlow

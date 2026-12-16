@@ -28,7 +28,7 @@ Verify claims about bridge behaviour against `home-assistant/core` under `homeas
 
 `make install` then `make check` (ruff + pytest). CI runs both on push to `main` and on PRs into `main`.
 
-Tests use `pytest-homeassistant-custom-component`, pinned in `requirements-test.txt` alongside the HA version it was verified against. The harness expects the component at `custom_components/<domain>/`, which this repo does not have, so `tests/conftest.py` builds that package in a temp dir and symlinks it back to the repo root. Do not restructure the repo to satisfy the harness - the flat layout is the install path.
+Tests use `pytest-homeassistant`, core's own harness, pinned in `requirements-test.txt`; its version is the HA version it pins. The older `pytest-homeassistant-custom-component` is abandoned and breaks from HA 2026.11 on. The harness expects the component at `custom_components/<domain>/`, which this repo does not have, so `tests/conftest.py` builds that package in a temp dir and symlinks it back to the repo root. Do not restructure the repo to satisfy the harness - the flat layout is the install path.
 
 Tests still run against a mocked Home Assistant, not a live one. Behaviour the suite does not cover (in particular anything the HomeKit bridge does with these entities) stays unverified until it has been smoke tested on a real instance.
 

@@ -301,7 +301,7 @@ make check     # ruff check . && pytest
 make deploy HA_CONFIG=/path/to/config   # copy the integration into a HA config dir
 ```
 
-Tests use `pytest-homeassistant-custom-component` against a mocked Home Assistant. The repo root is the component, so `tests/conftest.py` builds the `custom_components/homekit_device/` package the harness expects in a temp dir and symlinks it back here. Both lint and tests run in CI on pushes to `main` and on pull requests into `main`.
+Tests use `pytest-homeassistant` (core's own harness, released at the same version as Home Assistant) against a mocked Home Assistant. Home Assistant 2026.11 or later is required. The repo root is the component, so `tests/conftest.py` builds the `custom_components/homekit_device/` package the harness expects in a temp dir and symlinks it back here. Both lint and tests run in CI on pushes to `main` and on pull requests into `main`.
 
 ## Contributing
 

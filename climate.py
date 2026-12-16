@@ -74,7 +74,7 @@ class HomeKitDeviceClimate(HomeKitDeviceEntity, ClimateEntity):
     Heater/HeaterCooler service.
     """
 
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.OFF, HVACMode.HEAT]
     _attr_target_temperature_step = 1
     # Min must be >= 1: HA's HomeKit bridge treats a min of 0 as "unset" and
@@ -112,8 +112,8 @@ class HomeKitDeviceClimate(HomeKitDeviceEntity, ClimateEntity):
         self._options = DEFAULT_OPTIONS
         self._last_heat_level = "1"
         self._attr_hvac_mode = HVACMode.OFF
-        self._attr_target_temperature = 1
-        self._attr_current_temperature = 1
+        self._attr_native_target_temperature = 1
+        self._attr_native_current_temperature = 1
         self._desired_level = 1
         self._apply_cancel = None
 
@@ -151,7 +151,7 @@ class HomeKitDeviceClimate(HomeKitDeviceEntity, ClimateEntity):
             self._attr_hvac_mode = HVACMode.OFF
         else:
             self._attr_hvac_mode = HVACMode.HEAT
-            self._attr_target_temperature = level
+            self._attr_native_target_temperature = level
             self._last_heat_level = str(level)
         self.async_write_ha_state()
         if self._apply_cancel is not None:
@@ -236,15 +236,15 @@ class HomeKitDeviceClimate(HomeKitDeviceEntity, ClimateEntity):
             self._attr_hvac_mode = HVACMode.OFF
             # Keep the setpoint at the last heat level (in range 1-6) rather
             # than 0, so HomeKit shows where it'll resume and stays in range.
-            self._attr_target_temperature = int(self._last_heat_level)
+            self._attr_native_target_temperature = int(self._last_heat_level)
         else:
             self._attr_hvac_mode = HVACMode.HEAT
             try:
-                self._attr_target_temperature = int(option)
+                self._attr_native_target_temperature = int(option)
                 self._last_heat_level = option
             except (ValueError, TypeError):
-                self._attr_target_temperature = int(self._last_heat_level)
-        self._attr_current_temperature = self._attr_target_temperature
+                self._attr_native_target_temperature = int(self._last_heat_level)
+        self._attr_native_current_temperature = self._attr_native_target_temperature
         self.async_write_ha_state()
 
 # Kettles run well above HomeKit's usual thermostat range; these are only used
@@ -307,7 +307,7 @@ class HomeKitKettleClimate(_ExtraSourcesMixin, HomeKitDeviceEntity, ClimateEntit
     tile carrying all three as characteristics.
     """
 
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.OFF, HVACMode.HEAT]
     _attr_target_temperature_step = 1
     _attr_icon = "mdi:kettle"
@@ -350,7 +350,7 @@ class HomeKitKettleClimate(_ExtraSourcesMixin, HomeKitDeviceEntity, ClimateEntit
         if state.state in UNAVAILABLE_STATES:
             return
         try:
-            self._attr_current_temperature = float(state.state)
+            self._attr_native_current_temperature = float(state.state)
         except (ValueError, TypeError):
             pass
 
@@ -378,7 +378,7 @@ class HomeKitKettleClimate(_ExtraSourcesMixin, HomeKitDeviceEntity, ClimateEntit
         if state.state in UNAVAILABLE_STATES:
             return
         try:
-            self._attr_target_temperature = self._clamp(float(state.state))
+            self._attr_native_target_temperature = self._clamp(float(state.state))
         except (ValueError, TypeError):
             pass
 
@@ -486,7 +486,7 @@ class HomeKitAirConditioner(_ExtraSourcesMixin, HomeKitDeviceEntity, ClimateEnti
             dry_mode_unique_id(entry_id, climate_entity),
         ]
         self._cmd_lock = asyncio.Lock()
-        self._attr_temperature_unit = hass.config.units.temperature_unit
+        self._attr_native_temperature_unit = hass.config.units.temperature_unit
         self._attr_hvac_mode = HVACMode.OFF
         self._attr_hvac_modes = [HVACMode.OFF]
         self._attr_fan_mode = FAN_OFF
@@ -600,10 +600,10 @@ class HomeKitAirConditioner(_ExtraSourcesMixin, HomeKitDeviceEntity, ClimateEnti
         )
         self._attr_swing_mode = self._current_swing()
 
-        self._attr_current_temperature = attrs.get(ATTR_CURRENT_TEMPERATURE)
-        self._attr_target_temperature = attrs.get(ATTR_TEMPERATURE)
-        self._attr_target_temperature_high = attrs.get(ATTR_TARGET_TEMP_HIGH)
-        self._attr_target_temperature_low = attrs.get(ATTR_TARGET_TEMP_LOW)
+        self._attr_native_current_temperature = attrs.get(ATTR_CURRENT_TEMPERATURE)
+        self._attr_native_target_temperature = attrs.get(ATTR_TEMPERATURE)
+        self._attr_native_target_temperature_high = attrs.get(ATTR_TARGET_TEMP_HIGH)
+        self._attr_native_target_temperature_low = attrs.get(ATTR_TARGET_TEMP_LOW)
         self._attr_current_humidity = attrs.get(ATTR_CURRENT_HUMIDITY)
         self._attr_target_humidity = attrs.get(ATTR_HUMIDITY)
         for attr, key in (

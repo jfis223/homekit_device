@@ -1,5 +1,6 @@
 # Pins the test harness to the Home Assistant release it was verified against.
-# pytest-homeassistant-custom-component carries its own homeassistant pin, so
-# bumping this line is how the integration moves to a newer HA.
-pytest-homeassistant-custom-component==0.13.316
+# pytest-homeassistant is published by home-assistant/core at the same version
+# as Home Assistant and pins that exact homeassistant release, so bumping this
+# line is how the integration moves to a newer HA.
+pytest-homeassistant==2026.12.2
 ruff==0.16.3

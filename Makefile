@@ -1,6 +1,6 @@
 VENV := .venv
 VENV_PY := $(VENV)/bin/python
-PYTHON_VERSION := 3.13
+PYTHON_VERSION := 3.14
 UV := $(shell command -v uv 2>/dev/null)
 
 # Use the virtualenv's tools when there is one, otherwise whatever is on PATH.
